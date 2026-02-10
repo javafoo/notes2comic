@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0px;
+
+  /* Retro Comic Theme Colors */
+  --comic-yellow: #FFE135;
+  --comic-red: #FF2D2D;
+  --comic-blue: #00A8E8;
+  --comic-pink: #FF69B4;
+  --comic-black: #1a1a1a;
+  --comic-white: #FFF8E7;
+
+  --background: #FFF8E7;
+  --foreground: #1a1a1a;
+  --card: #FFFFFF;
+  --card-foreground: #1a1a1a;
+  --popover: #FFFFFF;
+  --popover-foreground: #1a1a1a;
+  --primary: #FF2D2D;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFE135;
+  --secondary-foreground: #1a1a1a;
+  --muted: #F5F5DC;
+  --muted-foreground: #666666;
+  --accent: #00A8E8;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF2D2D;
+  --border: #1a1a1a;
+  --input: #1a1a1a;
+  --ring: #FF2D2D;
+  --chart-1: #FF2D2D;
+  --chart-2: #FFE135;
+  --chart-3: #00A8E8;
+  --chart-4: #FF69B4;
+  --chart-5: #1a1a1a;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #FF2D2D;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFE135;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #1a1a1a;
+  --sidebar-ring: #FF2D2D;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #FFF8E7;
+  --card: #2a2a2a;
+  --card-foreground: #FFF8E7;
+  --popover: #2a2a2a;
+  --popover-foreground: #FFF8E7;
+  --primary: #FF2D2D;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFE135;
+  --secondary-foreground: #1a1a1a;
+  --muted: #3a3a3a;
+  --muted-foreground: #aaaaaa;
+  --accent: #00A8E8;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF2D2D;
+  --border: #444444;
+  --input: #444444;
+  --ring: #FF2D2D;
+  --chart-1: #FF2D2D;
+  --chart-2: #FFE135;
+  --chart-3: #00A8E8;
+  --chart-4: #FF69B4;
+  --chart-5: #FFFFFF;
+  --sidebar: #2a2a2a;
+  --sidebar-foreground: #FFF8E7;
+  --sidebar-primary: #FF2D2D;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFE135;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #444444;
+  --sidebar-ring: #FF2D2D;
+}
+
+/* Halftone pattern background */
+.halftone-bg {
+  background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.dark .halftone-bg {
+  background-image: radial-gradient(circle, #444 1px, transparent 1px);
+}
+
+/* Comic book border style */
+.comic-border {
+  border: 3px solid #1a1a1a;
+  box-shadow: 4px 4px 0 #1a1a1a;
+}
+
+.dark .comic-border {
+  border: 3px solid #FFF8E7;
+  box-shadow: 4px 4px 0 #FFF8E7;
+}
+
+/* Speech bubble style */
+.speech-bubble {
+  position: relative;
+  background: #FFFFFF;
+  border: 3px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: #1a1a1a;
+}
+
+.dark .speech-bubble {
+  background: #2a2a2a;
+  border-color: #FFF8E7;
+}
+
+.dark .speech-bubble::after {
+  border-top-color: #FFF8E7;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.08em;
+  }
+
+  /* Retro button styling */
+  button, .btn {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 3px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #1a1a1a;
+    transition: all 0.1s ease;
+  }
+
+  button:hover, .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #1a1a1a;
+  }
+
+  button:active, .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #1a1a1a;
+  }
+
+  .dark button, .dark .btn {
+    border-color: #FFF8E7;
+    box-shadow: 3px 3px 0 #FFF8E7;
+  }
+
+  .dark button:hover, .dark .btn:hover {
+    box-shadow: 1px 1px 0 #FFF8E7;
+  }
+
+  .dark button:active, .dark .btn:active {
+    box-shadow: 0 0 0 #FFF8E7;
+  }
+}
+
+/* Comic panel style */
+.comic-panel {
+  border: 4px solid #1a1a1a;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.comic-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 49%, #1a1a1a 49%, #1a1a1a 51%, transparent 51%);
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.dark .comic-panel {
+  border-color: #FFF8E7;
+  background: #2a2a2a;
+}
+
+/* POW effect */
+.pow-effect {
+  position: relative;
+  display: inline-block;
+}
+
+.pow-effect::before {
+  content: 'POW!';
+  position: absolute;
+  top: -20px;
+  right: -30px;
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  color: #FF2D2D;
+  text-shadow: 2px 2px 0 #FFE135, -1px -1px 0 #1a1a1a;
+  transform: rotate(-15deg);
+  animation: pow-bounce 0.5s ease-in-out;
+}
+
+@keyframes pow-bounce {
+  0%, 100% { transform: rotate(-15deg) scale(1); }
+  50% { transform: rotate(-15deg) scale(1.2); }
+}
+
+/* Retro card styling */
+.card {
+  border: 3px solid #1a1a1a;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  background: #FFFFFF;
+}
+
+.dark .card {
+  border-color: #FFF8E7;
+  box-shadow: 4px 4px 0 #FFF8E7;
+  background: #2a2a2a;
+}
+
+/* Input styling */
+input, textarea, select {
+  border: 3px solid #1a1a1a !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+}
+
+.dark input, .dark textarea, .dark select {
+  border-color: #FFF8E7 !important;
+  background: #2a2a2a !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  box-shadow: 3px 3px 0 #FF2D2D !important;
+}
+
+.dark input:focus, .dark textarea:focus, .dark select:focus {
+  box-shadow: 3px 3px 0 #FF2D2D !important;
+}
+
+/* Comic speech bubble shapes */
+.clip-polygon {
+  clip-path: polygon(
+    0% 0%, 10% 5%, 20% 0%, 30% 5%, 40% 0%, 50% 5%, 60% 0%, 70% 5%, 80% 0%, 90% 5%, 100% 0%,
+    95% 10%, 100% 20%, 95% 30%, 100% 40%, 95% 50%, 100% 60%, 95% 70%, 100% 80%, 95% 90%, 100% 100%,
+    90% 95%, 80% 100%, 70% 95%, 60% 100%, 50% 95%, 40% 100%, 30% 95%, 20% 100%, 10% 95%, 0% 100%,
+    5% 90%, 0% 80%, 5% 70%, 0% 60%, 5% 50%, 0% 40%, 5% 30%, 0% 20%, 5% 10%
+  );
+}
+
+/* Speech bubble text truncation and overflow handling */
+.truncate-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ensure comic panel images don't overflow */
+.comic-panel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.comic-panel-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Remove spinner buttons from number inputs */
+.rotate-input::-webkit-outer-spin-button,
+.rotate-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.rotate-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.rotate-input::-webkit-inner-spin-button,
+.rotate-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
